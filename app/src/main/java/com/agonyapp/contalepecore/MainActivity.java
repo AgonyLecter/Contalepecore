@@ -11,6 +11,8 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Rect;
+import android.view.ViewGroup;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
 import android.media.Ringtone;
@@ -68,6 +70,15 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(true);
 
+        // La tastiera non ridimensiona le app a schermo intero: adatto l'altezza a mano
+        web.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+            Rect r = new Rect();
+            web.getWindowVisibleDisplayFrame(r);
+            int full = web.getRootView().getHeight();
+            ViewGroup.LayoutParams lp = web.getLayoutParams();
+            int want = (full - r.bottom > full * 0.15) ? r.bottom : ViewGroup.LayoutParams.MATCH_PARENT;
+            if (lp != null && lp.height != want) { lp.height = want; web.setLayoutParams(lp); }
+        });
         web.addJavascriptInterface(new Bridge(), "Android");
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient() {
