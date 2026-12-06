@@ -58,7 +58,6 @@ public class MainActivity extends Activity {
         }
         web = new WebView(this);
         web.setBackgroundColor(0xff000000);
-        web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         setContentView(web);
         hideBars();
 
