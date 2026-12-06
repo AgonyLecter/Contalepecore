@@ -782,7 +782,7 @@ function tutTick(dt){if(!S.tut||S.tut>5)return;tutT+=dt;
  if(S.tut==1&&S.tot>=10)nx();else if(S.tut==2&&S.g[0]>=1)nx();else if((S.tut==3||S.tut==4)&&tutT>6)nx();
  else if(S.tut==5&&tutT>4){S.tut=99;instr('PROTOCOLLO GREGGE · ISTRUZIONE 6','non contarla.');glitch=.5;staticSnd();setTimeout(()=>{instrOff();unlock('f1')},900)}}
 function startPlay(resume){applyLooks();mode='play';seedChats();updBadge();if(S.life>=800)S.camsOn=1;camSig='';scrOff();instrOff();$('panel').style.visibility='';$('hud').style.visibility='';setEyes();buildBg();if(Object.keys(S.docs).length)$('tabA').classList.remove('hide');renderList();
- if(resume){const off=Math.min(8*3600,(Date.now()-S.t)/1000),gain=S.tot>0&&off>60?rps()*off*.5:0;
+ if(resume){const off=Math.min(8*3600,(Date.now()-S.t)/1000);let gain=S.tot>0&&off>60?rps()*off*.5:0;{const nx=Math.min(...EV.filter((e,i)=>!S.ev[i]&&e[0]>S.life).map(e=>e[0]));if(isFinite(nx))gain=Math.min(gain,Math.max(0,nx*.97-S.life))}
   if(gain>1){add(gain);setTimeout(()=>notify(act()>=2?'Numero sconosciuto':'Conta le pecore',act()>=2?`mentre non c’eri ne ho contate ${fmt(gain)} io`:`Mentre dormivi hai contato ${fmt(gain)} pecore.`),900)}
   if(off>60&&act()>=1){const d=new Date(S.t),hh=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');setTimeout(()=>notify('Villa Lana',`Hai lasciato il monitor alle ${hh}. La sessione non era terminata.`),7000)}}
  if(new Date().getHours()==3&&act()>=1)setTimeout(()=>notify('Numero sconosciuto','sono le 3 anche da te. adesso ti vedo meglio.'),15000);
