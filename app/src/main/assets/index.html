@@ -23,7 +23,7 @@ body{font:15px/1.4 'Inter Tight',system-ui,sans-serif;position:fixed;inset:0}
 </head>
 <body>
 <style>
-#scene{position:absolute;inset:0;width:100%;height:100%;filter:contrast(1.12) brightness(1.02)}
+#scene{position:absolute;inset:0;width:100%;height:100%}
 #fx{position:absolute;inset:0;pointer-events:none;background:
  radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.55) 85%,rgba(0,0,0,.9) 100%),
  repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
@@ -51,7 +51,7 @@ body{font:15px/1.4 'Inter Tight',system-ui,sans-serif;position:fixed;inset:0}
 .fl{position:absolute;font:600 18px 'Share Tech Mono',monospace;color:#eaf6e2;text-shadow:0 0 8px rgba(180,255,170,.5);animation:up 1s ease-out forwards;transform:translate(-50%,-50%)}
 .fl.neg{color:var(--red)}
 @keyframes up{to{transform:translate(-50%,-160%);opacity:0}}
-#panel{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(rgba(6,10,6,.86),rgba(3,5,3,.97));border-top:1px solid rgba(190,230,180,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;transition:transform .35s ease;padding-bottom:env(safe-area-inset-bottom)}
+#panel{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(rgba(6,10,6,.94),rgba(3,5,3,.99));border-top:1px solid rgba(190,230,180,.14);display:flex;flex-direction:column;transition:transform .35s ease;padding-bottom:env(safe-area-inset-bottom)}
 #panel.shut{transform:translateY(calc(100% - 46px))}
 #tabs{display:flex;align-items:stretch;height:46px;flex:none}
 #tabs button{flex:1;background:none;border:0;color:var(--dim);font:500 13px 'Inter Tight',sans-serif;border-bottom:2px solid transparent}
@@ -74,14 +74,14 @@ body{font:15px/1.4 'Inter Tight',system-ui,sans-serif;position:fixed;inset:0}
 .row button{background:rgba(160,210,150,.1);border:1px solid rgba(190,230,180,.2);color:var(--ink);border-radius:8px;padding:8px 14px;font:500 14px 'Inter Tight';min-height:40px}
 </style>
 <div id="floats"></div>
-<div id="panel">
- <div id="tabs"><button data-t="g" class="on">Aiuti</button><button data-t="u">Migliorie</button><button data-t="d" id="tabD" class="hide">Dormi</button><button data-t="a" id="tabA" class="hide">Archivio</button><button data-t="o">Opzioni</button><button id="grip" aria-label="Chiudi pannello">▾</button></div>
+<div id="panel"><div id="cams"><button data-c="1">CAM 01<small>CORRIDOIO</small></button><button data-c="2">CAM 02<small>CAMPO</small></button><button data-c="3">CAM 03<small>CAMERA</small></button><button data-c="4">CAM 04<small>???</small></button></div>
+ <div id="tabs"><button data-t="g" class="on">Aiuti</button><button data-t="u">Migliorie</button><button data-t="d" id="tabD" class="hide">Dormi</button><button data-t="a" id="tabA" class="hide">Messaggi</button><button data-t="o">Opzioni</button><button id="grip" aria-label="Chiudi pannello">▾</button></div>
  <div id="list"></div>
 </div>
 
 <style>
-#notif{z-index:50!important;position:absolute;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);background:rgba(40,40,42,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:18px;padding:11px 13px;display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 10px;transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.9,.3,1.1);color:#fff;font-family:-apple-system,system-ui,'Inter Tight',sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);z-index:20;pointer-events:none}
-#notif.in{transform:none}
+#notif{z-index:50;position:absolute;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);background:rgba(38,38,40,.97);border-radius:18px;padding:11px 13px;display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 10px;transform:translateY(calc(-100% - 90px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1.1),visibility 0s linear .45s;color:#fff;font-family:-apple-system,system-ui,'Inter Tight',sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);pointer-events:none}
+#notif.in{transform:none;visibility:visible;pointer-events:auto;transition:transform .45s cubic-bezier(.2,.9,.3,1.1),visibility 0s}
 #notif .ic{width:38px;height:38px;border-radius:9px;background:linear-gradient(#5ff777,#1ec337);grid-row:span 3;position:relative}
 #notif .ic::after{content:'';position:absolute;left:8px;top:9px;width:22px;height:17px;background:#fff;border-radius:50%}
 #notif .ap{font-size:12px;color:#bbb;display:flex;justify-content:space-between}
@@ -162,6 +162,58 @@ body{font:15px/1.4 'Inter Tight',system-ui,sans-serif;position:fixed;inset:0}
 </style>
 <div id="sys"><div class="bx"><b id="sysT"></b><span id="sysM"></span><div id="sysB"></div></div></div>
 <div id="term"><div id="tOut"></div><div class="tl"><span>&gt;</span><input id="tIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div><button id="tX">chiudi terminale</button></div>
+<style>
+#cams{position:absolute;left:0;right:0;bottom:100%;display:none;gap:6px;padding:8px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+#cams button{flex:1;min-width:0;min-height:46px;border-radius:8px;border:1px solid rgba(190,230,180,.22);background:rgba(4,8,4,.82);color:#bcd3b5;font:12px/1.15 'Share Tech Mono',monospace;padding:5px 2px;text-align:center}
+#cams button small{display:block;font-size:9.5px;color:#7f917a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cams button.on{border-color:#9fd08f;color:#eaf6e2;background:rgba(40,70,35,.85)}
+#cams button.al{border-color:#ff3b30;color:#fff;animation:al .5s steps(2) infinite}#cams button.al small{color:#ffb3ad}
+@keyframes al{50%{background:rgba(120,10,10,.85)}}
+#tabs .tb{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#25d366;color:#0b141a;font:700 11px/18px 'Inter Tight',sans-serif;margin-left:3px}
+#msgs .ct{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:1px 12px;align-items:center;padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.06)}
+#msgs .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:600 17px 'Inter Tight',sans-serif;color:#fff;grid-row:span 2}
+#msgs b{font-weight:600;font-size:16px;color:#e9edef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#msgs .tm{font-size:12px;color:#8696a0;text-align:right}
+#msgs .pv{color:#8696a0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#msgs .bd{justify-self:end;background:#25d366;color:#0b141a;border-radius:10px;min-width:20px;padding:0 6px;font:700 12px/20px 'Inter Tight',sans-serif;text-align:center}
+#chat{position:absolute;inset:0;z-index:37;display:none;flex-direction:column;background:#0b141a;font-family:-apple-system,system-ui,'Inter Tight',sans-serif;color:#e9edef}
+#chat .hd{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px 4px;background:#202c33}
+#chBack{background:none;border:0;color:#e9edef;font-size:26px;width:44px;height:44px}
+#chAv{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 15px 'Inter Tight',sans-serif;color:#fff;flex:none}
+#chNm{font-weight:600;font-size:16.5px}#chSt{font-size:12.5px;color:#8696a0}
+#chBody{flex:1;overflow-y:auto;display:flex;flex-direction:column;padding:10px 10px 14px;background:#0b141a radial-gradient(circle at 20% 20%,rgba(255,255,255,.025) 0 2px,transparent 3px) 0 0/34px 34px}
+.bb{max-width:82%;padding:6px 9px 19px;border-radius:9px;margin:3px 0;font-size:15.5px;line-height:1.35;position:relative;white-space:pre-wrap;overflow-wrap:anywhere;min-width:70px}
+.bb.in{background:#202c33;align-self:flex-start;border-top-left-radius:2px}
+.bb.out{background:#005c4b;align-self:flex-end;border-top-right-radius:2px}
+.bb .ts{position:absolute;right:8px;bottom:3px;font-size:11px;color:rgba(233,237,239,.6)}
+.bb.out .ts::after{content:' \2713\2713';color:#53bdeb}
+.bb.del{font-style:italic;color:#8696a0}
+.bb .dc{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.2);padding:10px;border-radius:7px;min-width:210px}
+.bb .dc .fi{width:30px;height:38px;flex:none;background:#e4dfcf;border-radius:2px;box-shadow:inset 0 -12px 0 #b33a3a}
+.bb .dc b{display:block;font-size:14.5px}.bb .dc small{display:block;font-size:12px;color:#8696a0;margin-top:2px}
+.bb .vc{display:flex;gap:10px;align-items:center;min-width:200px}
+.bb .vc button{width:36px;height:36px;border-radius:50%;border:0;background:#00a884;color:#fff;font-size:14px;flex:none}
+.bb .vc .wv{flex:1;height:22px;background:repeating-linear-gradient(90deg,#8696a0 0 2px,transparent 2px 5px);clip-path:polygon(0 40%,10% 10%,20% 60%,30% 0,40% 50%,50% 20%,60% 70%,70% 15%,80% 55%,90% 30%,100% 45%,100% 100%,0 100%)}
+.bb .vc small{font-size:12px;color:#8696a0}
+.bb img{display:block;width:min(240px,60vw);border-radius:6px;margin-bottom:4px}
+.day{align-self:center;background:#182229;color:#8696a0;font-size:12px;padding:5px 10px;border-radius:7px;margin:10px 0 6px}
+.typing{align-self:flex-start;background:#202c33;border-radius:9px;padding:9px 12px;color:#25d366;font-size:13.5px;font-style:italic;margin-top:3px}
+#chSug{display:flex;gap:6px;overflow-x:auto;padding:6px 8px 0;background:#0b141a}
+#chSug button{flex:none;background:#202c33;border:1px solid #2a3942;color:#e9edef;border-radius:16px;padding:8px 13px;font-size:14px;min-height:36px}
+#chInW{display:flex;gap:8px;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);background:#0b141a}
+#chIn{flex:1;min-width:0;background:#2a3942;border:0;border-radius:22px;padding:11px 16px;color:#e9edef;font-size:16px;outline:0;user-select:text;-webkit-user-select:text}
+#chSend{width:46px;height:46px;border-radius:50%;border:0;background:#00a884;color:#fff;font-size:18px;flex:none}
+#doc{background:rgba(0,0,0,.9)!important;z-index:39!important}
+#doc .pp{position:relative;margin-top:14px;background-color:#e4dfcf!important;background-image:radial-gradient(circle at 86% 88%,transparent 0 26px,rgba(110,80,30,.16) 27px 33px,transparent 34px),linear-gradient(transparent 49.7%,rgba(0,0,0,.07) 50%,transparent 50.3%),radial-gradient(ellipse at 10% 0%,rgba(90,70,30,.18),transparent 45%),repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 1px,transparent 1px 3px)!important;color:#1d1b16;font:14.5px/1.6 'Courier New',ui-monospace,monospace!important;padding:28px 20px 30px!important;box-shadow:0 18px 50px #000!important;transform:rotate(-.5deg);white-space:pre-wrap}
+#doc .lh{border-bottom:2px solid #1d1b16;padding-bottom:8px;margin-bottom:14px;font:700 16px/1.2 'Courier New',monospace;letter-spacing:.1em;white-space:normal}
+#doc .lh small{display:block;font-weight:400;font-size:11px;letter-spacing:0;margin-top:3px}
+#doc .stamp{position:absolute;right:14px;top:96px;border:3px solid rgba(170,20,20,.72);color:rgba(170,20,20,.72);font:700 15px 'Courier New',monospace;padding:3px 8px;transform:rotate(11deg);letter-spacing:.12em;white-space:normal}
+#doc .clip{position:absolute;left:24px;top:-16px;width:18px;height:54px;border:3px solid #9b9b9b;border-radius:10px;border-bottom-color:transparent}
+#doc .rd{background:#111;color:transparent;border-radius:1px;cursor:pointer;transition:background .4s,color .4s}
+#doc .rd.on{background:rgba(120,0,0,.08);color:#8a1010}
+#doc .no{display:block;text-align:right;font-size:11px;margin-top:18px;opacity:.6}
+</style>
+<div id="chat"><div class="hd"><button id="chBack" aria-label="Indietro">←</button><div id="chAv"></div><div><div id="chNm"></div><div id="chSt"></div></div></div><div id="chBody"></div><div id="chSug"></div><div id="chInW"><input id="chIn" placeholder="Messaggio" autocomplete="off" maxlength="200"><button id="chSend" aria-label="Invia">➤</button></div></div>
 <canvas id="js"></canvas>
 <div id="ov">
  <h1>Conta le pecore</h1>
@@ -208,7 +260,7 @@ const UPS=[
  {id:'wake',n:'Smetti di contare',d:'L\u2019altro modo. Restare svegli mentre ti guardano.',c:0,f:'wake',bad:1,secret:1},
  {id:'end',n:'Chiudi gli occhi',d:'Finalmente.',c:2e11,f:'end',act:4,bad:1}
 ];
-const fresh=()=>({depth:0,persone:0,angry:0,ans:{},docs:{},tut:0,cam4:0,wake:0,endA:0,endB:0,intro:0,endFill:0,p:0,tot:0,life:0,g:GENS.map(()=>0),u:{},dr:0,nights:1,name:'',ev:{},snd:1,vib:1,t:Date.now(),done:0,ng:0});
+const fresh=()=>({ch:null,un:{},chSeed:0,intr:0,camsOn:0,depth:0,persone:0,angry:0,ans:{},docs:{},tut:0,cam4:0,wake:0,endA:0,endB:0,intro:0,endFill:0,p:0,tot:0,life:0,g:GENS.map(()=>0),u:{},dr:0,nights:1,name:'',ev:{},snd:1,vib:1,t:Date.now(),done:0,ng:0});
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
 let canSave=0;const save=()=>{if(!canSave)return;S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -227,9 +279,11 @@ const gcost=i=>Math.ceil(GENS[i].c*1.12**S.g[i]);
 function add(n){S.p+=n;S.tot+=n;S.life+=n}
 
 /* ================= CANVAS SCENA ================= */
-const cv=document.getElementById('scene'),cx=cv.getContext('2d');
+const cv=document.getElementById('scene');let cx=cv.getContext('2d');
 let W=0,H=0,Q=.55,HZ,FY,FX,SS;const bg=document.createElement('canvas'),fg=document.createElement('canvas'),fenceC=document.createElement('canvas');
-const nv=(l,a=1)=>`rgba(${l*.8|0},${l|0},${l*.76|0},${a})`;
+const nv=(l,a=1)=>{l=Math.max(0,Math.min(255,(l-128)*1.12+133));return`rgba(${l*.8|0},${l|0},${l*.76|0},${a})`};
+const eyeC=document.createElement('canvas');eyeC.width=eyeC.height=48;{const x=eyeC.getContext('2d'),g=x.createRadialGradient(24,24,0,24,24,24);g.addColorStop(0,'rgba(212,255,206,1)');g.addColorStop(.3,'rgba(200,250,192,.55)');g.addColorStop(1,'rgba(160,210,150,0)');x.fillStyle=g;x.fillRect(0,0,48,48)}
+const hsC=document.createElement('canvas');
 const R=(a,b)=>a+Math.random()*(b-a);
 let wool=[];
 function makeWool(){wool=[];for(let k=0;k<4;k++){const c=document.createElement('canvas');c.width=160;c.height=110;const x=c.getContext('2d');
@@ -244,7 +298,7 @@ function resize(){W=Math.max(200,Math.round(innerWidth*Q));H=Math.round(W*innerH
  HZ=H*.43;FY=H*.565;FX=W*.5;SS=W*.068;
  trees=[];let x=-10;while(x<W+20){trees.push([x,R(H*.03,H*.09),R(10,26)*W/220]);x+=R(6,18)*W/220}
  stars=Array.from({length:40},()=>[R(0,W),R(0,HZ*.8),R(.3,1)]);
- makeGrain();buildBg();buildFg();buildFog()}
+ makeGrain();buildBg();buildFg();buildFog();hsC.width=W;hsC.height=H;{const x=hsC.getContext('2d'),g=x.createRadialGradient(W/2,H*.48,0,W/2,H*.48,W*.8);g.addColorStop(0,nv(255,.07));g.addColorStop(1,nv(255,0));x.fillStyle=g;x.fillRect(0,0,W,H)}}
 const fog=document.createElement('canvas');
 function buildFog(){fog.width=W*2;fog.height=H*.2;const x=fog.getContext('2d');for(let i=0;i<60;i++){const px=R(0,W*2),py=R(fog.height*.3,fog.height*.7),r=R(W*.08,W*.22);const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,nv(150,.16));g.addColorStop(1,nv(150,0));x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)}}
 function buildBg(){bg.width=W;bg.height=H;let x=bg.getContext('2d');const A=act();
@@ -279,7 +333,7 @@ function buildFg(){fg.width=W;fg.height=H;const x=fg.getContext('2d');const y0=F
  x.strokeStyle=nv(0,.18);x.lineWidth=.6;x.beginPath();const hx=R(W*.1,W*.9),hy=R(H*.1,H*.5);x.moveTo(hx,hy);x.bezierCurveTo(hx+W*.05,hy+H*.02,hx-W*.03,hy+H*.05,hx+W*.04,hy+H*.08);x.stroke()}
 
 /* ================= DISEGNO FIGURE ================= */
-function eye(x,y,r,b=1){const g=cx.createRadialGradient(x,y,0,x,y,r*3);g.addColorStop(0,nv(255,b));g.addColorStop(.3,nv(240,.55*b));g.addColorStop(1,nv(200,0));cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r*3,0,7);cx.fill()}
+function eye(x,y,r,b=1){if(!(r>0))return;cx.globalAlpha=b;cx.drawImage(eyeC,x-r*3,y-r*3,r*6,r*6);cx.globalAlpha=1}
 function shadow(x,y,s,a=.45){cx.fillStyle=nv(8,a);cx.beginPath();cx.ellipse(x,y,s*1.2,s*.2,0,0,7);cx.fill()}
 function drawSheep(o){const s=o.s,x=o.x,y=o.y-o.jy,ph=o.ph,w=wool[o.w];
  shadow(x,o.y+1,s,.4*(1-o.jy/(SS*2.5)));
@@ -335,14 +389,14 @@ function jumpY(o){const jw=SS*2.1,p=(o.x-(FX-jw))/(2*jw);return p>0&&p<1?Math.si
 
 /* ================= RENDER ================= */
 let tt=0,glitch=0;
-function render(dt){tt+=dt;const A=act();if(mode=='jump')drawJump();else if(cam!=2&&mode!='end'){cam==3?drawBedroom():cam==4?drawWard():drawCorridor()}else{cx.drawImage(bg,0,0);const fo=(tt*W*.012)%W;cx.drawImage(fog,-fo,HZ-fog.height*.55);cx.drawImage(fog,-fo,FY-fog.height*.6,W*2,fog.height*.8);cx.drawImage(fenceC,0,0);
+function render(dt){tt+=dt;const A=act();if(mode=='jump')drawJump();else if(cam!=2&&mode!='end'){cam==3?drawBedroom():cam==4?drawWard():drawCorridor();drawMotion()}else{cx.drawImage(bg,0,0);const fo=(tt*W*.012)%W;cx.drawImage(fog,-fo,HZ-fog.height*.55);cx.drawImage(fog,-fo,FY-fog.height*.6,W*2,fog.height*.8);cx.drawImage(fenceC,0,0);
  // occhi nel buio
  for(const e of eyes){e.b-=dt;if(e.b<0){e.b=R(2,7);e.c=.15}if(e.c>0)e.c-=dt;else eye(e.x,e.y,e.r,e.a);if(e.x2!=null&&e.c<=0)eye(e.x+e.gap,e.y,e.r,e.a)}
  if(S.nights>=2&&mode=='play'){const o={x:W*.86,y:FY+SS*.15,s:SS*.75,ph:0,jy:0,face:1,up:S.nights>=3?1:0,w:1,v:'stare'};drawSheep(o)}
  const list=flock.map(o=>o.near?{...o,s:o.s*(1+o.near*.9),y:o.y+o.near*SS*1.15,jy:o.jy*(1-o.near/3)}:o).sort((a,b)=>a.y-b.y);for(const o of list)o.v=='crawl'?drawCrawler(o):drawSheep(o);
  if(mode=='end')drawEnd(dt);
  cx.drawImage(fg,0,0);}
- const hs=cx.createRadialGradient(W/2,H*.48,0,W/2,H*.48,W*.8);hs.addColorStop(0,nv(255,.06+Math.sin(tt*.7)*.015));hs.addColorStop(1,nv(255,0));cx.fillStyle=hs;cx.fillRect(0,0,W,H);
+ cx.globalAlpha=.8+Math.sin(tt*.7)*.2;cx.drawImage(hsC,0,0);cx.globalAlpha=1;
  if(camSw>0){camSw-=dt;cx.save();cx.globalAlpha=Math.min(1,camSw*3);cx.fillStyle=nv(60);cx.fillRect(0,0,W,H);cx.fillStyle=grainP[(tt*60|0)%4];for(let i=0;i<3;i++)cx.fillRect(0,0,W,H);cx.restore()}
  // grana
  cx.save();cx.globalAlpha=.07+A*.025;cx.fillStyle=grainP[(tt*24|0)%4];cx.translate(R(0,128),R(0,128));cx.fillRect(-128,-128,W+256,H+256);cx.restore();
@@ -385,7 +439,7 @@ function floatTxt(x,y,t,neg){const e=document.createElement('div');e.className='
 function clockStr(){const A=act();let m;if(A>=4)m=3*60+33;else{const p=Math.min(1,Math.log10(S.tot+1)/8);m=(23*60+47+p*226)%1440}
  const h=Math.floor(m/60),mi=Math.floor(m%60);let s=Math.floor((tt*1)%60);if(A>=4)s=Math.random()<.1?(Math.random()*99|0):0;
  return`${String(h).padStart(2,'0')}:${String(mi).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
-function hud(){const A=act();let c=fmt(S.p);
+function hud(){updCams();const A=act();let c=fmt(S.p);
  if(A>=2&&Math.random()<.01*A)c=['SVEGLIO','NON DORMI',fmt(S.p+1),'GIRATI',nameOf().toUpperCase()][Math.random()*(A>=3?5:3)|0];
  if(stareText>0)c='NON CONTARLA';elC.textContent=c;
  elR.textContent=fmt(rps(),1)+' al secondo';
@@ -393,7 +447,7 @@ function hud(){const A=act();let c=fmt(S.p);
  elO.textContent=A>=2&&bought?`pecore comprate: ${fmt(bought)} · nel campo: ${fmt(bought+(A>=3?7*S.nights:1))}`:'';
  {const wd=S.persone?'persone':'pecore';elL.textContent=A>=4?wd+' contate \u00b7 una ti sta contando':wd+' contate'}$('camL').textContent='CAM 0'+cam+(S.depth?' \u00b7 L'+S.depth:'');if(frenzyT>0)elR.textContent+=' \u00b7 FRENESIA';
  elClock.textContent=clockStr();elN.textContent='NOTTE '+S.nights}
-function renderList(){if(tab=='a'){list.innerHTML=archiveHTML();return}const A=act(),p=S.p;let h='';
+function renderList(){if(tab=='a'){const hh=msgsHTML();if(list._h!==hh){list.innerHTML=hh;list._h=hh}return}const A=act(),p=S.p;let h='';
  if(tab=='g'){GENS.forEach((g,i)=>{if(g.min&&A<g.min&&!S.g[i])return;if(i>0&&S.g[i-1]==0&&S.g[i]==0&&S.tot<g.c*.4)return;const c=gcost(i),bad=A>=g.a;
   h+=`<div class="it ${p<c?'no':''} ${bad?'bad':''}" data-g="${i}"><b>${A>=3&&g.n2?g.n2:g.n}</b><span class="own">${S.g[i]}</span><small>${bad?g.d2:g.d} <span class="cost">+${fmt(g.r*mults().gm[i]*mults().all,1)}/s</span></small><span class="cost">${fmt(c)} pecore</span></div>`});
   if(!h)h='<div class="note">Tocca lo schermo per contare.</div>'}
@@ -403,12 +457,12 @@ function renderList(){if(tab=='a'){list.innerHTML=archiveHTML();return}const A=a
  else if(tab=='d'){const gain=dreamGain();const T=['Ti addormenti. Ti svegli alle 23:47. Ricominci a contare.','Ti addormenti. Ti svegli alle 23:47. Qualcosa resta.','Ti addormenti. Qualcosa ti guarda dormire.','Non ti sei mai addormentato.'][Math.min(3,S.nights-1)];
   h=`<div class="note">${T}<br><br>Perdi le pecore contate, gli aiuti e le migliorie di stanotte. Guadagni <b style="color:var(--ink)">${gain} sogni</b>: ognuno fa contare tutto il 25% in più.<br>Sogni attuali: ${S.dr} (+${S.dr*25}%).</div><button class="big" id="sleep" ${gain<1?'disabled':''}>${gain<1?'Servono '+fmt(2e5)+' pecore stanotte':'Dormi'}</button>`}
  else{h=`<div class="row"><span>Suono</span><button id="oS">${S.snd?'Acceso':'Spento'}</button></div><div class="row"><span>Vibrazione</span><button id="oV">${S.vib?'Accesa':'Spenta'}</button></div><div class="row"><span>Schermo intero</span><button id="oF">Attiva</button></div><div class="row"><span>Ricomincia da capo</span><button id="oR">Cancella</button></div><div class="note">Conta le pecore · Creato da AgonyApp<br>Il gioco si salva da solo su questo telefono.</div>`}
- if(S.tut==2&&tab=='g')h=h.replace('class="it','class="it hl');list.innerHTML=h}
+ if(S.tut==2&&tab=='g')h=h.replace('class="it','class="it hl');if(list._h!==h){list.innerHTML=h;list._h=h}}
 const dreamGain=()=>S.tot<2e5?0:Math.floor(2*Math.sqrt(S.tot/2e5));
 document.querySelectorAll('#tabs button[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x==b));$('panel').classList.remove('shut');renderList()});
 $('grip').onclick=()=>{const p=$('panel');p.classList.toggle('shut');$('grip').textContent=p.classList.contains('shut')?'▴':'▾'};
 let resetArm=0;
-list.addEventListener('click',e=>{const dc=e.target.closest('[data-doc]');if(dc){openDoc(dc.dataset.doc);return}if(e.target.id=='codeGo'){tryCode($('code').value);return}const it=e.target.closest('[data-g],[data-u]');const A=act();
+list.addEventListener('click',e=>{const cc=e.target.closest('[data-chat]');if(cc){openChat(cc.dataset.chat);return}const dc=e.target.closest('[data-doc]');if(dc){openDoc(dc.dataset.doc);return}if(e.target.id=='codeGo'){tryCode($('code').value);return}const it=e.target.closest('[data-g],[data-u]');const A=act();
  if(it&&it.dataset.g!=null){const i=+it.dataset.g,c=gcost(i);if(S.p>=c){S.p-=c;S.g[i]++;thump();if(i==2&&S.g[2]==1)lulT=0;renderList()}}
  else if(it&&it.dataset.u){const u=UPS.find(x=>x.id==it.dataset.u);if(S.p>=u.c){if(u.f=='wake'){wakeSeq();return}if(u.f=='end'){S.p-=u.c;S.u.end=1;save();ending();return}S.p-=u.c;S.u[u.id]=1;thump();applyLooks();if(u.id=='luna')buildBg();
   if(u.id=='h1'){notify('Mamma','Hai chiuso la tenda? C’è qualcuno sul prato.')}
@@ -425,11 +479,7 @@ function fs(){try{const d=document.documentElement;(d.requestFullscreen||d.webki
 /* ================= TELECAMERE ================= */
 let cam=2,camSw=0,bedVar='sleep';
 const CAMS={2:'CAMPO',3:'CAMERA DA LETTO',1:'CORRIDOIO',4:'STANZA 04'};
-$('camBtn').addEventListener('click',()=>{if(mode!='play')return;if(act()<1&&S.nights<2){floatHint('Non c’è niente da vedere. Per ora.');return}
- const order=[2,3,1].concat(S.cam4?[4]:[]);cam=order[(order.indexOf(cam)+1)%order.length];camSw=.35;staticSnd();$('camL').textContent='CAM 0'+cam;floatHint('CAM 0'+cam+' · '+CAMS[cam]);const A=act();
- if(cam==3){bedVar=A>=3&&Math.random()<.4?'sit':'sleep';if(!S.ev.bed){S.ev.bed=1;setTimeout(()=>floatHint('Quello nel letto sei tu. Ma tu sei sveglio.'),1600)}}
- if(cam==4){wardVar=Math.random()*6|0;if(A>=3&&!S.docs.f9)setTimeout(()=>{if(cam==4&&mode=='play')unlock('f9')},2500)}
- if(cam==1&&A>=3){S.corr=Math.min(4,(S.corr||0)+1);if(S.corr>=4&&!S.ev.cj){S.ev.cj=1;setTimeout(()=>{if(cam==1&&mode=='play')jumpscare(200)},1800)}}});
+
 const poly=(pts,c)=>{cx.fillStyle=c;cx.beginPath();cx.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)cx.lineTo(pts[i],pts[i+1]);cx.fill()};
 function drawBedroom(){const A=act();phoneR=null;
  let g=cx.createLinearGradient(0,0,0,H*.36);g.addColorStop(0,nv(18));g.addColorStop(1,nv(34));cx.fillStyle=g;cx.fillRect(0,0,W,H*.36);
@@ -517,8 +567,8 @@ function peek(){const c=$('js'),x=c.getContext('2d');c.width=innerWidth;c.height
 
 /* ================= NOTIFICHE ED EVENTI ================= */
 let nq=[],nBusy=0;
-function notify(fr,tx){nq.push([fr,tx]);if(!nBusy)nextN()}
-function nextN(){const n=nq.shift();if(!n){nBusy=0;return}nBusy=1;$('nFr').textContent=n[0];$('nTx').textContent=n[1];$('notif').classList.add('in');vib([30,60,30]);
+function notify(fr,tx,ex){const id=CID(fr);if(id)chatPush(id,Object.assign({f:'in',t:tx},ex||{}));if(id&&openC===id){if(AN)AN.notifSound();return}banner(fr,ex&&ex.voice?'Messaggio vocale':ex&&ex.photo?'Foto':tx,id)}
+function nextN(){const n=nq.shift();if(!n){nBusy=0;return}nBusy=1;bannerC=n[2]||CID(n[0]);$('nFr').textContent=n[0];$('nTx').textContent=n[1];$('notif').classList.add('in');vib([30,60,30]);
  if(AN)AN.notifSound();else if(ac){const t=ac.currentTime;[0,.12].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=i?1320:990;env(g,t+d,.005,.08,.25);o.connect(g).connect(master);o.start(t+d);o.stop(t+d+.3)})}
  setTimeout(()=>{$('notif').classList.remove('in');setTimeout(nextN,700)},5200)}
 const EV=[
@@ -548,7 +598,7 @@ const EV=[
  [1.5e7,()=>notify('Numero sconosciuto','guarda il telefono di quello che dorme. entraci. scendi.')],
  [1.5e8,()=>crash()],
  [4e9,()=>notify('Numero sconosciuto','al livello 7 ci sono io. vieni a trovarmi.')],
- [800,()=>{instr('PROTOCOLLO GREGGE \u00b7 ISTRUZIONE 8','Tocca CAM in alto per cambiare telecamera. Controlla tutte le stanze.',8);$('camBtn').classList.add('on');setTimeout(()=>$('camBtn').classList.remove('on'),6000)}],
+ [800,()=>{instr('PROTOCOLLO GREGGE \u00b7 ISTRUZIONE 8','Le telecamere sono nella barra qui sotto. Se una lampeggia di rosso c\u2019è movimento: guardala e tocca quello che vedi. Se lo ignori, si avvicina.',11);S.camsOn=1;updCams();$('camBtn').classList.add('on');setTimeout(()=>$('camBtn').classList.remove('on'),6000)}],
  [16000,()=>instr('PROTOCOLLO GREGGE \u00b7 ISTRUZIONE 7','Se una pecora si ferma e ti guarda, non toccare lo schermo. Non contarla. Non muovere il telefono. Leggi il suo numero.',9)],
  [1000,()=>unlock('f2')],[15000,()=>unlock('f3')],
  [3e5,()=>notify('Numero sconosciuto','le pecore hanno i numeri. leggili.')],
@@ -561,7 +611,16 @@ const EV=[
  [1.8e5,()=>notify('Numero sconosciuto','hai guardato la telecamera tre? guarda chi dorme nel tuo letto')],
  [1e6,()=>shutdown()],
  [8e6,()=>paralysis()],
- [3e7,()=>call('Numero sconosciuto',nameOf()+'. ti guardo dalla telecamera tre. dormi così bene.')]
+ [3e7,()=>call('Numero sconosciuto',nameOf()+'. ti guardo dalla telecamera tre. dormi così bene.')],
+ [2500,()=>notify('Mamma','Sei riuscito a dormire? Il dottore dice che le prime notti sono le più difficili.')],
+ [9000,()=>notify('Mamma','Stanotte ho sentito dei passi in corridoio. Eri tu?')],
+ [2.2e5,()=>{notify('Numero sconosciuto','',{photo:3});setTimeout(()=>notify('Numero sconosciuto','dormi così bene.'),3000)}],
+ [6e5,()=>{notify('Mamma','Non rispondere al numero sconosciuto. Non dirgli come ti chiami.');setTimeout(()=>{const c=S.ch.mamma;if(c&&c.length){c[c.length-1]={f:'in',del:1,ts:c[c.length-1].ts};if(openC=='mamma')renderChat();if(tab=='a')renderList();save()}},6000)}],
+ [9.5e5,()=>notify('0417','se leggi questo sei il prossimo. non fidarti di villa lana. non fidarti di tua madre. è stata lei a prenotarti.')],
+ [3e6,()=>notify(S.name||'tu','sono io. quello nel letto. non entrare nel mio telefono.')],
+ [1.2e7,()=>notify('Numero sconosciuto','',{voice:'girati. sono dietro la porta.'})],
+ [6e7,()=>notify(S.name||'tu','smetti di scendere. al livello 7 c\u2019è il primo di noi.')],
+ [5e8,()=>notify('0417','ce l\u2019ho quasi fatta. venti secondi. telefono a faccia in giù. non guardare.')]
 ];
 function events(){EV.forEach(([th,f],i)=>{if(S.life>=th&&!S.ev[i]){S.ev[i]=1;f()}})}
 let hintT=0;function floatHint(t){elO.textContent=t;hintT=4}
@@ -607,7 +666,7 @@ function endTap(){if(!endP||endP.state!='wait')return;endTaps++;endP.state='jump
 function finalBlack(){mode='pause';const ov=$('ov');ov.style.background='#000';ov.innerHTML=`<div class="line">Buonanotte, ${esc(nameOf())}.</div>`;ov.classList.remove('gone');setTimeout(()=>ov.querySelector('.line').classList.add('v'),300);speak('buonanotte',.1,.5,.6);S.done=1;save();setTimeout(()=>credits(1),6000)}
 
 /* ================= INPUT ================= */
-cv.addEventListener('pointerdown',e=>{if(mode=='calib'){calTap();return}if(mode=='end'){endTap();return}if(mode=='jump'){jumpTap();return}if(mode!='play')return;{const px=e.clientX*W/innerWidth;let py=e.clientY*H/innerHeight;if(S.u.cielo&&cam==2)py=H-py;if(cam==3&&phoneR&&px>phoneR[0]-8&&px<phoneR[0]+phoneR[2]+8&&py>phoneR[1]-8&&py<phoneR[1]+phoneR[3]+8){enterDepth();return}if(cam==2){const bk=flock.find(o=>o.v=='black'&&Math.abs(o.x-px)<o.s*1.7&&Math.abs(o.y-o.jy-o.s*.9-py)<o.s*1.7);if(bk){hitBlack(bk,e);return}}}const v=tapVal();add(v);if(cam==2)spawn();thump();floatTxt(e.clientX,e.clientY-10,'+'+fmt(v,1));
+cv.addEventListener('pointerdown',e=>{if(mode=='calib'){calTap();return}if(mode=='end'){endTap();return}if(mode=='jump'){jumpTap();return}if(mode!='play')return;{const px=e.clientX*W/innerWidth;let py=e.clientY*H/innerHeight;if(S.u.cielo&&cam==2)py=H-py;if(cam!=2&&tapMotion(px,py))return;if(cam==3&&phoneR&&px>phoneR[0]-8&&px<phoneR[0]+phoneR[2]+8&&py>phoneR[1]-8&&py<phoneR[1]+phoneR[3]+8){enterDepth();return}if(cam==2){const bk=flock.find(o=>o.v=='black'&&Math.abs(o.x-px)<o.s*1.7&&Math.abs(o.y-o.jy-o.s*.9-py)<o.s*1.7);if(bk){hitBlack(bk,e);return}}}const v=tapVal();add(v);if(cam==2)spawn();thump();floatTxt(e.clientX,e.clientY-10,'+'+fmt(v,1));
  if(stareSheep&&stareSheep.st>0&&cam==2){const o=stareSheep;o.near++;heart(1,.7);vib(90);if(act()>=3)speak('una',.1,.6,.4);
   if(o.near>=3){o.st=-1;stareSheep=null;stareText=0;const loss=Math.floor(S.p*.1);S.p-=loss;jumpscare(250,()=>{floatTxt(innerWidth/2,innerHeight*.3,'-'+fmt(loss),1);floatHint('L\u2019hai contata. Ti ha preso il 10%.')})}}});
 
@@ -615,24 +674,24 @@ cv.addEventListener('pointerdown',e=>{if(mode=='calib'){calTap();return}if(mode=
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DOCS=[
 {id:'f1',t:'Modulo di ammissione',b:()=>`VILLA LANA — Centro per i disturbi del sonno\nMODULO DI AMMISSIONE\n\nPaziente n.: 0418\nNome: ${S.name||'—'}\nNotti senza sonno dichiarate: ${S.ans.n||'—'}\nDorme da solo: ${S.ans.s||'—'}\n\nTerapia assegnata: conteggio assistito\n(Protocollo GREGGE, fase 3)\n\nIl paziente acconsente alla videosorveglianza continua.\nIl paziente acconsente a non interrompere il conteggio.\n\nFirma del medico: Dott. A. Pastore`},
-{id:'f2',t:'Protocollo GREGGE, pag. 1',b:()=>`PROTOCOLLO GREGGE — USO INTERNO\n\n1. Il paziente conta le pecore sul monitor della CAM 02.\n2. Le sessioni iniziano alle 23:47 e terminano alle 03:33. L'orario non va comunicato al paziente.\n3. Il conteggio non va mai interrotto. Un paziente che smette di contare rientra nel campo visivo delle unità.\n4. Raggiunta la Soglia, il paziente entra in "sonno pieno" e viene trasferito in Stanza 04.\n5. Archivio familiari: si accede con l'ora di fine sessione (hhmm).\n\n[pagina 2 mancante]`},
-{id:'f3',t:'Nota del turno di notte',b:()=>`Registro infermieristico — notte del 02.04.1998\n\nIl paziente 0412 dice che una pecora "si è fermata e lo ha guardato". Il filmato non prevede pecore ferme. Ho controllato la cassetta: nessuna anomalia.\n\nAlle 03:33 la CAM 02 ha registrato 41 pecore. Il filmato ne contiene 40.\nAlle 03:34 il paziente 0412 non era più nel letto.\n\nHo avvisato il Dott. Pastore. Ha detto di aggiungerlo all'elenco.\n\n— Inf. R. Moretti`},
+{id:'f2',t:'Protocollo GREGGE, pag. 1',b:()=>`PROTOCOLLO GREGGE — USO INTERNO\n\n1. Il paziente conta le pecore sul monitor della CAM 02.\n2. Le sessioni iniziano alle 23:47 e terminano alle ⟦03:33⟧. L'orario non va comunicato al paziente.\n3. Il conteggio non va mai interrotto. Un paziente che smette di contare rientra nel campo visivo delle unità.\n4. Raggiunta la Soglia, il paziente entra in "sonno pieno" e viene trasferito in Stanza 04.\n5. Archivio familiari: si accede con l'ora di fine sessione (hhmm).\n\n[pagina 2 mancante]`},
+{id:'f3',t:'Nota del turno di notte',b:()=>`Registro infermieristico — notte del 02.04.1998\n\nIl paziente 0412 dice che una pecora "si è fermata e lo ha guardato". Il filmato non prevede pecore ferme. Ho controllato la cassetta: nessuna anomalia.\n\nAlle 03:33 la CAM 02 ha registrato 41 pecore. Il filmato ne contiene 40.\nAlle 03:34 il paziente 0412 non era più nel letto.\n\nHo avvisato il Dott. Pastore. Ha detto di aggiungerlo all'elenco.\n\n— Inf. ⟦R. Moretti⟧`},
 {id:'f4',t:'Trascrizione audio, paziente 0417',b:()=>`TRASCRIZIONE — CASSETTA 17, LATO B\n\n0417: ...milleduecento... milleduecentouno...\n0417: Dottore, hanno i numeri. Le pecore hanno i numeri sulle orecchie.\nDOTT. P.: Continui a contare.\n0417: La 0398 era mia sorella. Lo so che era lei. Zoppicava come lei.\nDOTT. P.: Continui.\n0417: Se smetto cosa succede?\nDOTT. P.: Si avvicinano.\n0417: ...milleduecentodue...\n[14 secondi di respiro. Non è il paziente.]\n0417: chi c'è dietro di me\n[fine del nastro]`},
-{id:'f5',t:'Elenco pazienti',b:()=>`ELENCO PAZIENTI — PROTOCOLLO GREGGE\n\n0390 ...... sonno pieno\n0391 ...... sonno pieno\n0398 ...... sonno pieno\n0404 ...... sonno pieno\n0409 ...... sonno pieno\n0412 ...... sonno pieno\n0417 ...... sonno pieno\n0418 ...... ${(S.name||'—').toUpperCase()} — IN CORSO\n\nTrasferimenti: Stanza 04.\nCodice sorveglianza Stanza 04: il numero della stanza, ripetuto.\n\nA penna, a margine: "le pecore sono 28. i pazienti erano 28."`},
-{id:'f6',t:'Lettera di una madre',b:()=>`Gentile Dott. Pastore,\n\nmio figlio è entrato da voi tre settimane fa per l'insonnia. Non risponde al telefono. Eppure il telefono è acceso: lo sento squillare nella sua stanza, qui a casa.\n\nL'ho trovato sotto il cuscino. Sullo schermo c'era un campo, uno steccato e un numero che continuava a salire. Nessuno lo toccava.\n\nIeri sera il numero era 4.000.000. Stamattina c'era scritto: "manca uno".\n\nLa prego, mi dica dov'è mio figlio.\n\n— una madre`},
-{id:'f7',t:'Accesso Stanza 04',b:()=>`SORVEGLIANZA STANZA 04 — ATTIVATA\n\nLa CAM 04 è stata aggiunta al tuo monitor.\nTocca CAM in alto per vederla.\n\nNon svegliare i pazienti.\nNon contare i letti.\n\nManutenzione: digitare TERMINALE nel campo codice. Solo personale autorizzato.`},
-{id:'f8',t:'Diario del Dott. Pastore',b:()=>`Non dormo dal 1998.\n\nIl primo paziente del Protocollo GREGGE sono stato io. Ho contato per quaranta notti. Alla quarantunesima una pecora si è fermata sullo steccato e ha guardato la telecamera. Ho capito che non contavo io. Contavano loro.\n\nUn gregge ha bisogno di un pastore. Un pastore non dorme mai.\n\nSono stanco. Cerco qualcuno che prenda il mio posto. Qualcuno che non smetta di contare.\n\nCredo di averlo trovato. Si chiama ${S.name||'—'}.`},
+{id:'f5',t:'Elenco pazienti',b:()=>`ELENCO PAZIENTI — PROTOCOLLO GREGGE\n\n0390 ...... sonno pieno\n0391 ...... sonno pieno\n0398 ...... sonno pieno\n0404 ...... sonno pieno\n0409 ...... sonno pieno\n0412 ...... sonno pieno\n0417 ...... sonno pieno\n0418 ...... ${(S.name||'—').toUpperCase()} — IN CORSO\n\nTrasferimenti: Stanza 04.\nCodice sorveglianza Stanza 04: ⟦il numero della stanza, ripetuto⟧.\n\nA penna, a margine: "le pecore sono 28. i pazienti erano 28."`},
+{id:'f6',t:'Lettera di una madre',b:()=>`Gentile Dott. Pastore,\n\nmio figlio è entrato da voi tre settimane fa per l'insonnia. Non risponde al telefono. Eppure il telefono è acceso: lo sento squillare nella sua stanza, qui a casa.\n\nL'ho trovato sotto il cuscino. Sullo schermo c'era un campo, uno steccato e un numero che continuava a salire. Nessuno lo toccava.\n\nIeri sera il numero era 4.000.000. Stamattina c'era scritto: "manca uno".\n\nLa prego, mi dica dov'è mio figlio.\n\n— ⟦tua madre⟧`},
+{id:'f7',t:'Accesso Stanza 04',b:()=>`SORVEGLIANZA STANZA 04 — ATTIVATA\n\nLa CAM 04 è stata aggiunta al tuo monitor.\nUsa la barra delle telecamere per vederla.\n\nNon svegliare i pazienti.\nNon contare i letti.\n\nManutenzione: digitare TERMINALE nel campo codice. Solo personale autorizzato.`},
+{id:'f8',t:'Diario del Dott. Pastore',b:()=>`Non dormo dal 1998.\n\nIl primo paziente del Protocollo GREGGE sono stato io. Ho contato per quaranta notti. Alla quarantunesima una pecora si è fermata sullo steccato e ha guardato la telecamera. Ho capito che non contavo io. Contavano loro.\n\nUn gregge ha bisogno di un pastore. Un pastore non dorme mai.\n\nSono stanco. Cerco qualcuno che prenda il mio posto. Qualcuno che non smetta di contare.\n\nCredo di averlo trovato. Si chiama ⟦${S.name||'—'}⟧.`},
 {id:'f9',t:'Biglietto sotto il letto 18',b:()=>`(a matita, calligrafia tremante)\n\nse stai leggendo sei il prossimo.\nnon chiudere gli occhi. non comprarlo.\n\nc'è un altro modo. bisogna smettere di contare e restare svegli mentre ti guardano.\n\nil codice è il tuo nome. al contrario. come tutto qui.\n\n— 0417`},
 {id:'f11',t:'Nota trovata al livello 7',b:()=>`(scritta con la lana, annodata)\n\nse sei arrivato fin qui hai capito.\nnon esiste un primo telefono.\nognuno dorme dentro lo schermo di un altro.\nil primo a contare non è mai esistito.\nil campo è sempre esistito.\n\nsopra di te qualcuno sta guardando il tuo schermo.\nsorridi.`},
 {id:'f12',t:'Cassetta 01, Dott. Pastore',b:()=>`TRASCRIZIONE — CASSETTA 01\n\nDOTT. P.: Seduta uno. Sono il Dott. Pastore. E sono anche il paziente.\nDOTT. P.: Conto da trentanove notti. Le pecore saltano bene. Sono pulite. Sono quaranta.\n[respiro]\nDOTT. P.: Stanotte erano quarantuno.\nDOTT. P.: La quarantunesima non è saltata. È rimasta sullo steccato. Mi ha guardato.\nDOTT. P.: Aveva la mia faccia.\n[una voce non identificata pronuncia: "pastore"]`},
 {id:'f10',t:'Rapporto finale',b:()=>`RAPPORTO FINALE — PAZIENTE 0418\n\nEsito: ${S.endB?'dimesso. Il paziente si è svegliato. Non era previsto.':'sonno pieno. Trasferito in Stanza 04, letto 18.'}\nPecore contate: ${fmt(S.life)}\nNotti: ${S.nights}\n\nNota: il telefono del paziente continua a contare.`}
 ];
-function unlock(id){if(S.docs[id])return;S.docs[id]=1;$('tabA').classList.remove('hide');const d=DOCS.find(x=>x.id==id);notify('Villa Lana','Nuovo fascicolo in archivio: '+d.t);save();if(tab=='a')renderList()}
+function unlock(id){if(S.docs[id])return;S.docs[id]=1;$('tabA').classList.remove('hide');const d=DOCS.find(x=>x.id==id);notify('Villa Lana','Documento: '+d.t,{doc:d.id,t:''});save();if(tab=='a')renderList()}
 function archiveHTML(){const got=DOCS.filter(d=>S.docs[d.id]);let h=got.map(d=>`<div class="it" data-doc="${d.id}"><b>${d.t}</b><span class="own">▸</span><small>Fascicolo ${d.id.slice(1).padStart(2,'0')}</small></div>`).join('');
  return h+`<div class="note">Fascicoli trovati: ${got.length} su ${DOCS.length}. Alcuni non si trovano contando.</div><div class="row" style="gap:8px"><input id="code" maxlength="20" placeholder="Codice" autocomplete="off" style="flex:1;padding:10px 12px;border-radius:8px;border:1px solid rgba(190,230,180,.25);background:#0b100b;color:var(--ink);font:16px 'Share Tech Mono',monospace;user-select:text;-webkit-user-select:text"><button id="codeGo">Inserisci</button></div><div class="note" id="codeMsg"></div>`}
-function openDoc(id){const d=DOCS.find(x=>x.id==id);$('docP').innerHTML=`<h3>${esc(d.t)}</h3>`+esc(d.b())+(TAPES[id]?`<br><button class="tape" data-tape="${id}">\u25b6 Ascolta il nastro</button>`:'');$('doc').style.display='block';$('doc').scrollTop=0;staticSnd()}
-$('docX').onclick=()=>{$('doc').style.display='none';try{AN&&AN.stopSpeak();speechSynthesis.cancel()}catch(e){}};$('docP').addEventListener('click',e=>{const t=e.target.closest('[data-tape]');if(t)playTape(TAPES[t.dataset.tape])});
-function tryCode(v){const c=(v||'').trim().toLowerCase().replace(/\s+/g,''),rev=(S.name||'tu').toLowerCase().replace(/\s+/g,'').split('').reverse().join('');let m='Codice non valido. Ti abbiamo sentito.';
+function openDoc(id){const d=DOCS.find(x=>x.id==id);$('docP').innerHTML=`<div class="clip"></div><div class="lh">VILLA LANA<small>Centro per i disturbi del sonno \u00b7 Archivio riservato</small></div><div class="stamp">RISERVATO</div><h3>${esc(d.t)}</h3>`+esc(d.b()).replace(/⟦(.*?)⟧/g,'<span class="rd">$1</span>')+`<span class="no">Fascicolo ${id.slice(1).padStart(2,'0')} \u00b7 pag. 1 di 1 \u00b7 tocca le parti nere</span>`+(TAPES[id]?`<br><button class="tape" data-tape="${id}">\u25b6 Ascolta il nastro</button>`:'');$('doc').style.display='block';$('doc').scrollTop=0;staticSnd()}
+$('docX').onclick=()=>{$('doc').style.display='none';try{AN&&AN.stopSpeak();speechSynthesis.cancel()}catch(e){}};$('docP').addEventListener('click',e=>{const r=e.target.closest('.rd');if(r){r.classList.toggle('on');staticSnd();return}const t=e.target.closest('[data-tape]');if(t)playTape(TAPES[t.dataset.tape])});
+function tryCode(v,silent){const c=(v||'').trim().toLowerCase().replace(/\s+/g,''),rev=(S.name||'tu').toLowerCase().replace(/\s+/g,'').split('').reverse().join('');let m='Codice non valido. Ti abbiamo sentito.';
  if(c=='terminale'){m='Accesso tecnico.';setTimeout(openTerm,400)}else if(c=='0333'){unlock('f6');m='Archivio familiari aperto.'}
  else if(c=='0404'){S.cam4=1;unlock('f7');m='Stanza 04 collegata al monitor.'}
  else if(c&&c==rev&&S.docs.f9){S.wake=1;m='Hai trovato l’altro modo. Guarda nelle migliorie.';heart(2,.6)}
@@ -640,7 +699,7 @@ function tryCode(v){const c=(v||'').trim().toLowerCase().replace(/\s+/g,''),rev=
  else if(c=='1998'){m='Non dormo dal 1998.'}
  else if(c=='pastore'){m='Ti sto guardando.';glitch=.6;heart(1,.7)}
  else if(c=='0417'){m='0417 ha lasciato qualcosa sotto il letto 18.'}
- renderList();const el=$('codeMsg');if(el)el.textContent=m;save()}
+ save();if(silent)return m;renderList();const el=$('codeMsg');if(el)el.textContent=m;return m}
 
 /* ================= STANZA 04 ================= */
 let wardVar=0;
@@ -722,7 +781,7 @@ function tutTick(dt){if(!S.tut||S.tut>5)return;tutT+=dt;
  const nx=()=>{S.tut++;if(S.tut==2){tab='g';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t=='g'));$('panel').classList.remove('shut')}tutShow();renderList()};
  if(S.tut==1&&S.tot>=10)nx();else if(S.tut==2&&S.g[0]>=1)nx();else if((S.tut==3||S.tut==4)&&tutT>6)nx();
  else if(S.tut==5&&tutT>4){S.tut=99;instr('PROTOCOLLO GREGGE · ISTRUZIONE 6','non contarla.');glitch=.5;staticSnd();setTimeout(()=>{instrOff();unlock('f1')},900)}}
-function startPlay(resume){applyLooks();mode='play';scrOff();instrOff();$('panel').style.visibility='';$('hud').style.visibility='';setEyes();buildBg();if(Object.keys(S.docs).length)$('tabA').classList.remove('hide');renderList();
+function startPlay(resume){applyLooks();mode='play';seedChats();updBadge();if(S.life>=800)S.camsOn=1;camSig='';scrOff();instrOff();$('panel').style.visibility='';$('hud').style.visibility='';setEyes();buildBg();if(Object.keys(S.docs).length)$('tabA').classList.remove('hide');renderList();
  if(resume){const off=Math.min(8*3600,(Date.now()-S.t)/1000),gain=S.tot>0&&off>60?rps()*off*.5:0;
   if(gain>1){add(gain);setTimeout(()=>notify(act()>=2?'Numero sconosciuto':'Conta le pecore',act()>=2?`mentre non c’eri ne ho contate ${fmt(gain)} io`:`Mentre dormivi hai contato ${fmt(gain)} pecore.`),900)}
   if(off>60&&act()>=1){const d=new Date(S.t),hh=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');setTimeout(()=>notify('Villa Lana',`Hai lasciato il monitor alle ${hh}. La sessione non era terminata.`),7000)}}
@@ -866,8 +925,82 @@ function awayList(){const A=act(),N=nameOf(),L=[],now=new Date(),t3=new Date(now
  return L}
 window.onAway=()=>{if(canSave)save();if(AN)try{AN.away(JSON.stringify(awayList()))}catch(e){}};
 window.onBackIn=()=>{if(AN)try{AN.cancelAway()}catch(e){}};
-let backT=0;window.onBack=()=>{if($('doc').style.display=='block'){$('doc').style.display='none';return}if($('term').style.display=='flex'){closeTerm();return}
+let backT=0;window.onBack=()=>{if($('doc').style.display=='block'){$('doc').style.display='none';return}if(openC){closeChat();return}if($('doc').style.display=='block'){$('doc').style.display='none';return}if($('term').style.display=='flex'){closeTerm();return}
  const n=Date.now();if(n-backT<2000){if(canSave)save();AN&&AN.exit();return}backT=n;const A=act();floatHint(A>=2?'Non si esce. Si dorme. (premi ancora per uscire)':'Premi ancora per uscire.');if(A>=3)speak('resta',.1,.6,.5)};
+/* ================= MESSAGGI (stile chat) ================= */
+const pick=a=>a[Math.random()*a.length|0];
+const CONT={mamma:{n:()=>'Mamma',c:'#b5657e',i:'M'},ignoto:{n:()=>'Numero sconosciuto',c:'#3b4a54',i:'?'},villa:{n:()=>'Villa Lana',c:'#3e6b48',i:'VL'},me:{n:()=>S.name||'Tu',c:'#6b5b95',i:'•'},v417:{n:()=>'0417',c:'#7a3b3b',i:'17'}};
+function CID(fr){if(fr=='Mamma')return'mamma';if(fr=='Numero sconosciuto')return'ignoto';if(fr=='Villa Lana')return'villa';if(fr=='0417')return'v417';if(S.name&&fr==S.name)return'me';return null}
+let openC=null,typing={},bannerC=null;const photoCache={};
+function seedChats(){S.ch=S.ch||{};S.un=S.un||{};if(S.chSeed)return;S.chSeed=1;const d=864e5,n=Date.now();
+ S.ch.mamma=[{f:'in',t:'Hai mangiato?',ts:n-2*d-9e6},{f:'out',t:'sì ma',ts:n-2*d-8e6},{f:'in',t:'Ti ho prenotato a Villa Lana per l’insonnia. Dicono che sono bravissimi.',ts:n-d-6e6},{f:'out',t:'ok grazie',ts:n-d-5.8e6},{f:'in',t:'Ti hanno mandato l’app? Il dottore dice che devi solo contare le pecore.',ts:n-d-2e6},{f:'in',t:'Buonanotte tesoro',ts:n-4e6}];
+ S.ch.villa=[{f:'in',t:'Benvenuto nel programma di conteggio assistito.\nQuesto è il canale ufficiale del paziente 0418: qui arriveranno i documenti della terapia.\n\nPer l’assistenza scrivi un codice.',ts:n-6e4}];
+ for(const d2 of DOCS)if(S.docs[d2.id])S.ch.villa.push({f:'in',t:'',doc:d2.id,ts:n-3e4})}
+function chatPush(id,m){seedChats();(S.ch[id]=S.ch[id]||[]).push(Object.assign({ts:Date.now()},m));if(S.ch[id].length>90)S.ch[id].splice(0,S.ch[id].length-90);
+ if(openC===id)renderChat();else S.un[id]=(S.un[id]||0)+1;updBadge();if(tab=='a')renderList();save()}
+function updBadge(){const n=Object.values(S.un||{}).reduce((a,b)=>a+b,0);const t=$('tabA');t.innerHTML='Messaggi'+(n?` <span class="tb">${n}</span>`:'');if(S.ch&&Object.keys(S.ch).length)t.classList.remove('hide')}
+const hm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function preview(m){if(!m)return'';if(m.doc)return'Documento: '+DOCS.find(x=>x.id==m.doc).t;if(m.voice)return'Messaggio vocale';if(m.photo)return'Foto';if(m.del)return'Questo messaggio è stato eliminato';return(m.f=='out'?'Tu: ':'')+m.t}
+function msgsHTML(){seedChats();const ids=Object.keys(S.ch).filter(k=>S.ch[k].length).sort((a,b)=>S.ch[b].at(-1).ts-S.ch[a].at(-1).ts);
+ return'<div id="msgs">'+ids.map(k=>{const c=CONT[k],m=S.ch[k].at(-1),u=S.un[k]||0;return`<div class="ct" data-chat="${k}"><div class="av" style="background:${c.c}">${c.i}</div><b>${esc(c.n())}</b><span class="tm"${u?' style="color:#25d366"':''}>${hm(m.ts)}</span><span class="pv">${typing[k]?'<i style="color:#25d366">sta scrivendo…</i>':esc(preview(m))}</span>${u?`<span class="bd">${u}</span>`:'<span></span>'}</div>`}).join('')+`</div><div class="note">Fascicoli trovati: ${DOCS.filter(d=>S.docs[d.id]).length} su ${DOCS.length}. I documenti arrivano nella chat di Villa Lana. Alcuni si ottengono solo scrivendo il codice giusto.</div>`}
+function status(id){const A=act();if(typing[id])return'sta scrivendo…';return{villa:'account ufficiale · fascicoli '+DOCS.filter(d=>S.docs[d.id]).length+'/'+DOCS.length,ignoto:A>=3?'online':'ultimo accesso oggi alle 03:33',mamma:A>=3?'ultimo accesso 3 giorni fa':'online',me:'online · nel letto',v417:'ultimo accesso 14/03/1998'}[id]}
+function sugs(id){const A=act();return{villa:['aiuto'],ignoto:A>=3?['Chi sei?','Dove sei?','Come esco?','Lasciami stare.']:['Chi sei?','Come hai questo numero?','Smettila.'],mamma:A>=2?['Chi c’è?','Sto dormendo','Mamma sei tu?']:['Sto dormendo','Ti voglio bene'],me:['Chi sei?','Svegliati'],v417:['Come esco?','Dove sei?']}[id]||[]}
+function snapRoom(n){const c=document.createElement('canvas');c.width=W;c.height=H;const o=cx;cx=c.getContext('2d');try{const ob=bedVar;bedVar='sleep';n==3?drawBedroom():n==1?drawCorridor():drawWard();bedVar=ob;cx.globalAlpha=.25;cx.fillStyle=grainP[0];cx.fillRect(0,0,W,H);cx.globalAlpha=1}catch(e){}cx=o;return c.toDataURL('image/jpeg',.7)}
+function bubble(m,i){if(m.del)return`<div class="bb in del">⊘ Questo messaggio è stato eliminato<span class="ts">${hm(m.ts)}</span></div>`;
+ let inner=esc(m.t||'');
+ if(m.doc){const d=DOCS.find(x=>x.id==m.doc);inner=`<div class="dc" data-doc="${m.doc}"><span class="fi"></span><span><b>${esc(d.t)}</b><small>Fascicolo ${m.doc.slice(1).padStart(2,'0')} · PDF · 1 pagina</small></span></div>`}
+ if(m.voice)inner=`<div class="vc"><button data-voice="${i}" aria-label="Ascolta">▶</button><span class="wv"></span><small>0:0${3+(m.voice.length%6)}</small></div>`;
+ if(m.photo){photoCache[m.ts]=photoCache[m.ts]||snapRoom(m.photo);inner=`<img src="${photoCache[m.ts]}" alt="Foto dalla telecamera">`+(m.t?esc(m.t):'')}
+ return`<div class="bb ${m.f}">${inner}<span class="ts">${hm(m.ts)}</span></div>`}
+function renderChat(){const id=openC;if(!id)return;const c=CONT[id];$('chAv').style.background=c.c;$('chAv').textContent=c.i;$('chNm').textContent=c.n();$('chSt').textContent=status(id);
+ let h='',lastDay='';(S.ch[id]||[]).forEach((m,i)=>{const d=new Date(m.ts).toDateString(),td=new Date().toDateString(),yd=new Date(Date.now()-864e5).toDateString();if(d!=lastDay){lastDay=d;h+=`<div class="day">${d==td?'Oggi':d==yd?'Ieri':new Date(m.ts).toLocaleDateString('it-IT')}</div>`}h+=bubble(m,i)});
+ if(typing[id])h+='<div class="typing">sta scrivendo…</div>';const b=$('chBody');b.innerHTML=h;b.scrollTop=1e9;
+ $('chSug').innerHTML=sugs(id).map(s=>`<button>${esc(s)}</button>`).join('')}
+function openChat(id){seedChats();openC=id;S.un[id]=0;updBadge();$('chat').style.display='flex';renderChat();if(tab=='a')renderList()}
+function closeChat(){openC=null;$('chat').style.display='none';if(tab=='a')renderList()}
+function sendMsg(txt){const id=openC;txt=(txt||'').trim();if(!id||!txt)return;chatPush(id,{f:'out',t:txt});const rs=bot(id,txt);if(!rs.length)return;
+ setTimeout(()=>{typing[id]=1;if(openC===id)renderChat();let k=0;const nx=()=>{const r=rs[k++];typing[id]=k<rs.length?1:0;if(typeof r=='string')chatPush(id,{f:'in',t:r});else chatPush(id,Object.assign({f:'in'},r));if(openC!==id)banner(CONT[id].n(),preview(S.ch[id].at(-1)),id);else if(AN)AN.notifSound();if(k<rs.length)setTimeout(nx,1300)};setTimeout(nx,1200+Math.random()*1400)},700)}
+function bot(id,txt){const c=txt.trim().toLowerCase(),A=act(),N=(S.name||'').toLowerCase();
+ if(id=='villa'){if(/^aiuto|help|assistenza/.test(c))return['Assistenza Villa Lana: i codici sono scritti nei documenti. Leggili tutti, anche quello che sembra cancellato. Tocca le parti nere.'];return[tryCode(txt,true)]}
+ if(id=='mamma'){if(A<=1)return[pick(['Dormi! Domani hai da fare.','Conta le pecore come ha detto il dottore.','Ti voglio bene. Vai a dormire.'])];if(A==2)return[pick(['Con chi stai parlando? Sento due voci dalla tua stanza.','Perché la luce è accesa? Sono le tre.','Apri la porta.','Sì sono io. Perché me lo chiedi?'])];return[pick(['Non sono io che ti rispondo.','Tua madre dorme. Non svegliarla.','mamma non c’è. ci siamo noi.','Ti ho prenotato io. Mi dispiace.'])]}
+ if(id=='me')return[c.split('').reverse().join(''),pick(['non entrare nel mio telefono.','io dormo. tu conti.','siamo nello stesso letto.','se ti svegli tu, mi sveglio io.'])];
+ if(id=='v417')return[/esc|uscir|sveglia/.test(c)?'il tuo nome al contrario. scrivilo a villa lana. poi smetti di contare per venti secondi.':pick(['non ho tempo. mi stanno contando.','letto 18. sotto il materasso.','non comprare "chiudi gli occhi". mai.','stanza 04. codice: il numero della stanza, due volte.'])];
+ const K=[[/chi sei|chi s[ie]/,'sono quella che non salta.'],[/pastore|dottore/,'non pronunciarlo. ti sente.'],[/0417|417/,'lui ce l’ha quasi fatta. ha lasciato qualcosa sotto il letto 18.'],[/aiut|help/,'anche loro lo scrivevano.'],[/basta|smett|lasciami/,'smettila tu. di contare.'],[/dove/,'nel campo. dietro lo steccato. dietro di te.'],[/perch/,'perché non dormi.'],[/numero|come hai/,'me l’hai dato tu. il giorno del ricovero.'],[/mamma|madre/,'tua madre ci ha prenotati. ricordi?'],[/ciao|ehi|hey/,'ciao '+(S.name||'0418')+'.'],[/esc|uscir|svegli/,'il tuo nome. al contrario. ma non te l’ho detto io.'],[/luna/,'spegnila.'],[/terminale/,'non scriverlo qui. scrivilo a villa lana.'],[/pecor/,'non siamo pecore.'],[/vaffan|merd|cazz|stronz/,'anche la 0398 parlava così. poi ha smesso di parlare.']];
+ let r=[];for(const [re,t] of K)if(re.test(c)){r=[t];break}
+ if(N&&c.includes(N))r=['sì. ti sentiamo quando dici il tuo nome.'];
+ if(!r.length)r=[pick(['...','ti vedo scrivere.','scrivi più piano. stiamo contando.','manca uno.','sei sveglio. lo sappiamo.',fmt(S.p)])];
+ if(Math.random()<.3)r.push({voice:pick(['conta','manca uno',(S.name||'')+'. sei sveglio.','girati'])});return r}
+function banner(fr,tx,id){nq.push([fr,tx,id||CID(fr)]);if(!nBusy)nextN()}
+$('notif').addEventListener('click',()=>{if(bannerC&&mode=='play'){$('notif').classList.remove('in');openChat(bannerC)}});
+$('chBack').onclick=closeChat;
+$('chSend').onclick=()=>{const i=$('chIn');sendMsg(i.value);i.value=''};
+$('chIn').addEventListener('keydown',e=>{if(e.key=='Enter'){sendMsg(e.target.value);e.target.value=''}});
+$('chSug').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sendMsg(b.textContent)});
+$('chBody').addEventListener('click',e=>{const d=e.target.closest('[data-doc]');if(d){openDoc(d.dataset.doc);return}const v=e.target.closest('[data-voice]');if(v){const m=S.ch[openC][+v.dataset.voice];breath(2,.3);setTimeout(()=>speak(m.voice,.1,.6,.9),900);v.textContent='❚❚';setTimeout(()=>v.textContent='▶',4000)}});
+
+/* ================= TELECAMERE: BARRA E MOVIMENTI ================= */
+let motion=null,motionT=45;
+const MSPOT={1:()=>{const d=R(.15,.8),fy1=H*.38,B=H*.62;return{x:W*R(.42,.58),y:fy1+(B+H*.06-fy1)*d,s:SS*(.3+d*2.2)}},3:()=>pick([{x:W*.14,y:H*.52,s:SS*.8},{x:W*.86,y:H*.5,s:SS*.8},{x:W*.5,y:H*.6,s:SS*.85},{x:W*.2,y:H*.36,s:SS*.6}]),4:()=>({x:W*R(.35,.65),y:H*R(.42,.5),s:SS*.7})};
+function switchCam(n){if(mode!='play')return;if(n==4&&!S.cam4){floatHint('CAM 04 · SEGNALE CRIPTATO. Serve un codice.');staticSnd();return}if(n==cam)return;cam=n;camSw=.35;staticSnd();floatHint('CAM 0'+cam+' · '+CAMS[cam]);const A=act();
+ if(cam==3){bedVar=A>=3&&Math.random()<.4?'sit':'sleep';if(!S.ev.bed){S.ev.bed=1;setTimeout(()=>floatHint('Quello nel letto sei tu. Ma tu sei sveglio.'),1600)}}
+ if(cam==4){wardVar=Math.random()*6|0;if(A>=3&&!S.docs.f9)setTimeout(()=>{if(cam==4&&mode=='play')unlock('f9')},2500)}
+ if(cam==1&&A>=3){S.corr=Math.min(4,(S.corr||0)+1);if(S.corr>=4&&!S.ev.cj){S.ev.cj=1;setTimeout(()=>{if(cam==1&&mode=='play')jumpscare(200)},1800)}}
+ updCams()}
+let camSig='';
+function updCams(){const el=$('cams');const on=S.camsOn&&(mode=='play'||mode=='pause');const sig=[on,cam,motion&&motion.cam,S.cam4].join();if(sig==camSig)return;camSig=sig;el.style.display=on?'flex':'none';
+ el.querySelectorAll('button').forEach(b=>{const n=+b.dataset.c;b.classList.toggle('on',n==cam);b.classList.toggle('al',!!motion&&motion.cam==n);if(n==4)b.querySelector('small').textContent=S.cam4?'STANZA 04':'???'})}
+$('cams').addEventListener('click',e=>{const b=e.target.closest('button');if(b)switchCam(+b.dataset.c)});
+function beep(){if(!ac)return;const t=ac.currentTime;[0,.18,.36].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=1760;env(g,t+d,.005,.05,.1);o.connect(g).connect(master);o.start(t+d);o.stop(t+d+.12)})}
+function motionTick(dt){if(!S.camsOn||act()<1)return;
+ if(!motion){motionT-=dt;if(motionT<=0){const av=[1,3].concat(S.cam4?[4]:[]).filter(c=>c!=cam);const c=pick(av);motion=Object.assign({cam:c,t:act()>=4?9:13},MSPOT[c]());staticSnd();beep();vib([40,40,40]);floatHint('MOVIMENTO RILEVATO · CAM 0'+c+' · '+CAMS[c]);updCams()}return}
+ motion.t-=dt;if(motion.t>0)return;const m=motion;motion=null;motionT=R(30,75)/(1+act()*.2);updCams();
+ if(cam==m.cam){jumpscare(150,()=>floatHint('L’hai guardato senza toccarlo. Se n’è accorto.'));return}
+ S.intr=(S.intr||0)+1;heart(2,.6);
+ if(S.intr>=3){S.intr=0;const loss=Math.floor(S.p*.15);S.p-=loss;jumpscare(300,()=>{floatTxt(innerWidth/2,innerHeight*.3,'-'+fmt(loss),1);floatHint('È arrivato al letto. Ti ha preso il 15%.')})}
+ else floatHint(`Era nella CAM 0${m.cam}. Non l’hai guardato. Si è avvicinato (${S.intr}/3).`)}
+function drawMotion(){if(!motion||cam!=motion.cam)return;const m=motion;drawSheep({x:m.x,y:m.y,s:m.s,ph:0,jy:0,face:1,up:1,w:2,v:'stare'})}
+function tapMotion(px,py){const m=motion;if(!m||cam!=m.cam)return false;const s=m.s;if(Math.abs(px-m.x)<s*1.3&&py<m.y+s*.4&&py>m.y-s*3.6){motion=null;motionT=R(30,75)/(1+act()*.2);const g=rps()*45+tapVal()*20;add(g);floatHint('L’hai visto prima che vedesse te. +'+fmt(g));heart(1,.5);vib(60);updCams();if(Math.random()<.3)setTimeout(()=>notify('Numero sconosciuto',pick(['ci hai visti.','bravo. ma eravamo in due.','non guardare troppo a lungo.'])),2500);return true}return false}
+
 /* ================= AVVIO ================= */
 if(S.persone)document.querySelector('#ov h1').textContent='Conta le persone';if(S.intro){$('go').textContent='Continua la terapia';$('rew').style.display='block'}
 $('go').onclick=()=>{fs();audioInit();try{speechSynthesis&&speechSynthesis.getVoices()}catch(e){}canSave=1;$('ov').classList.add('gone');
@@ -878,7 +1011,7 @@ document.addEventListener('visibilitychange',()=>{if(mode=='menu')return;if(docu
 makeWool();resize();$('panel').style.visibility='hidden';$('hud').style.visibility='hidden';
 
 let t3=0,last=performance.now(),saveT=0,listT=0,hudT=0;
-function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+function loop(now){if(now-last<30){requestAnimationFrame(loop);return}const dt=Math.min(.1,(now-last)/1000);last=now;
  if(mode=='play'){const r=rps();add(r*dt);spawnAcc+=Math.min(r,3)*dt;while(spawnAcc>=1){spawnAcc--;spawn()}
   if(stareText>0)stareText-=dt;if(hintT>0){hintT-=dt;if(hintT<=0)elO.textContent=''}
   events();hudT-=dt;if(hudT<=0){hudT=.1;if(hintT<=0)hud();else{elC.textContent=fmt(S.p);elClock.textContent=clockStr()}}
@@ -887,12 +1020,12 @@ function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;
   if(droneG)droneG.gain.value+=((A>=1?.012*A*A:0)-droneG.gain.value)*.02;
   if(S.g[2]>0&&ac){lulT-=dt;if(lulT<=0){const wrong=A>=3&&Math.random()<.15;note(LUL[lulI%LUL.length]+(wrong?R(-2,1)|0:0),.05,A>=2?R(-.012,.012):0);lulI++;lulT=A>=3?R(.45,.8):.48;if(lulI%LUL.length==0)lulT=2.5}}
   if(act()>=1&&cam==2){blackT-=dt;if(blackT<=0){blackT=R(50,140);flock.push({x:-SS*2,y:FY+SS*.4,s:SS*1.05,sp:SS*8.5,ph:0,jy:0,face:0,up:0,w:3,v:'black',t:0,legs:4})}}
-  if(frenzyT>0)frenzyT-=dt;if(curseT>0){curseT-=dt;S.p=Math.max(0,S.p-S.p*.035*dt)}{const inv=curseT>0;if(inv!==cv._inv){cv._inv=inv;cv.style.filter=inv?'contrast(1.12) invert(1)':''}}
+  if(frenzyT>0)frenzyT-=dt;if(curseT>0){curseT-=dt;S.p=Math.max(0,S.p-S.p*.035*dt)}{const inv=curseT>0;if(inv!==cv._inv){cv._inv=inv;cv.style.filter=inv?'invert(1)':''}}
   if(act()>=3&&cam==2&&S.ev.jfirst){jumpCD-=dt;if(jumpCD<=0&&!startJump())jumpCD=20}
   if(cam==3&&act()>=2&&ac&&Math.random()<dt/6)breath(3,.12);
   if(act()>=4&&cam==2){peekT-=dt;if(peekT<=0){peekT=R(70,130);peek()}}
   if(S.u.h3&&ac&&Math.random()<dt/9)speak(String((S.p%100|0)+1),.1,.6,.45)}
- if(mode=='play')tutTick(dt);if(mode=='jump')updJump(dt);if(mode=='calib')calTick();if(insT>0){insT-=dt;if(insT<=0)instrOff()}
+ if(mode=='play'){tutTick(dt);motionTick(dt)}if(mode=='jump')updJump(dt);if(mode=='calib')calTick();if(insT>0){insT-=dt;if(insT<=0)instrOff()}
  if(mode=='play'&&cam==3&&act()>=3&&!S.ev.i9){t3+=dt;if(t3>10){S.ev.i9=1;bedVar='sit';setTimeout(()=>{if(cam==3&&mode=='play')jumpscare(200,()=>floatHint('Ti avevamo detto dieci secondi.'))},900)}}else t3=0;
  updFlock(mode=='play'||mode=='end'||mode=='calib'||mode=='film'?dt:0);if(!freeze)render(dt);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
